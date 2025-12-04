@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static E-Commerce Store</title>
+    <style>
+        /* CSS styles embedded here */
+        body {
+            font-family: sans-serif, arial;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: #fff;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h1 {
+            margin: 0;
+        }
+        .cart-info {
+            font-weight: bold;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .product-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .product-card h3 {
+            margin: 10px 0;
+        }
+        .product-card .price {
+            font-size: 1.2em;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+        .add-to-cart {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .add-to-cart:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Store</h1>
+            <div class="cart-info" id="cart-link">
+                My Cart (0)
+            </div>
+        </header>
+
+        <main class="product-grid" id="product-grid">
+            <!-- Products will be dynamically added here by JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        // JavaScript logic embedded here
+        document.addEventListener('DOMContentLoaded', () => {
+            const products = [
+                { id: 1, name: 'Product A', price: 29.99, image: 'via.placeholder.com' },
+                { id: 2, name: 'Product B', price: 45.50, image: 'via.placeholder.com' },
+                { id: 3, name: 'Product C', price: 15.00, image: 'via.placeholder.com' },
+                { id: 4, name: 'Product D', price: 89.99, image: 'via.placeholder.com' },
+            ];
+
+            const productGrid = document.getElementById('product-grid');
+            const cartLink = document.getElementById('cart-link');
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            function renderProducts() {
+                products.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.classList.add('product-card');
+                    productCard.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p class="price">$${product.price.toFixed(2)}</p>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    `;
+                    productGrid.appendChild(productCard);
+                });
+            }
+
+            function updateCartCount() {
+                cartLink.textContent = `My Cart (${cart.length})`;
+            }
+
+            window.addToCart = (productId) => {
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    cart.push(product);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    alert(`${product.name} added to cart!`);
+                }
+            };
+
+            renderProducts();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
